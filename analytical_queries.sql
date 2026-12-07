@@ -92,11 +92,13 @@ WHERE pozycja_w_rankingu <= 3
 ORDER BY kategoria ASC, pozycja_w_rankingu ASC;
 
 
--- Zapytanie 6: Wyniki przedstawicieli handlowych i realizacja planu sprzedażowego
+-- Zapytanie 6: Ranking przedstawicieli handlowych według wygenerowanego przychodu (kanał offline / B2B)
+-- Uwaga: sales_quota to bieżący plan KWARTALNY handlowca (atrybut informacyjny),
+-- a przychód obejmuje cały okres 2011-2014, więc tych dwóch kolumn nie należy ze sobą porównywać.
 SELECT
     sp.full_name AS handlowiec,
     sp.assigned_territory AS przypisany_region,
-    sp.sales_quota AS plan_sprzedazowy,
+    sp.sales_quota AS biezacy_plan_kwartalny,
     uniqExact(s.sales_order_id) AS obsluzone_zamowienia,
     sum(s.order_qty) AS sprzedane_sztuki,
     round(sum(s.line_total), 2) AS wygenerowany_przychod,

@@ -143,7 +143,7 @@ ORDER BY kategoria ASC, pozycja_w_rankingu ASC;
 SELECT
     sp.full_name AS handlowiec,
     sp.assigned_territory AS przypisany_region,
-    sp.sales_quota AS plan_sprzedazowy,
+    sp.sales_quota AS biezacy_plan_kwartalny,
     uniqExact(s.sales_order_id) AS obsluzone_zamowienia,
     sum(s.order_qty) AS sprzedane_sztuki,
     round(sum(s.line_total), 2) AS wygenerowany_przychod,
@@ -156,3 +156,5 @@ ORDER BY wygenerowany_przychod DESC;
 ```
 
 **Znaczenie w modelu:** Zastosowanie technicznego klucza `salesperson_key = 0` dla zamówień internetowych pozwala czysto odfiltrować zamówienia bez przypisanego sprzedawcy (`WHERE sp.salesperson_key > 0`) bez operowania na wartościach `NULL` w tabeli faktów.
+
+**Uwaga:** `sales_quota` to bieżący plan **kwartalny** handlowca, a przychód obejmuje cały okres 2011–2014. Kolumna ma charakter informacyjny i nie służy do liczenia realizacji planu.
