@@ -186,39 +186,39 @@ SELECT count() FROM adventureworks_olap.Sales s LEFT ANTI JOIN adventureworks_ol
 
 **Plan części:** 5 zapytań na slajdach (po ~20 s: pytanie → fragment wyniku → jeden wniosek), potem **Q2 na żywo** w ClickHouse Cloud. Zaraz po Q2 Michał porównuje to samo zapytanie z SQL Server (Cz. 4.1), więc przejście jest płynne.
 
-🖥️ Slajdy: jeden slajd na zapytanie, w rogu napis „nawiązanie: Lista …”. Wyniki jako zrzut tabeli **z ClickHouse**, a nie z CSV.
+🖥️ Slajdy: jeden slajd na zapytanie, **bez napisów „nawiązanie: Lista …”** (na slajdzie wyglądają nieprofesjonalnie; nawiązania niżej są tylko dla mówiącego, na wypadek pytania). Wyniki jako zrzut tabeli **z ClickHouse**, a nie z CSV.
 
 🎤 *(wstęp, ~10 s)* Przygotowaliśmy sześć zapytań analitycznych. Pięć pokażę na slajdach, a jedno uruchomię na żywo. Prawie każde wraca do zadania z poprzednich list.
 
 ### Q1. Sprzedaż w czasie: online vs offline (~20 s) – slajd
-**Nawiązanie:** Lista II, zad. 2 i 4C; Lista III, zad. 1.2.
+**Nawiązanie (nie na slajd):** Lista II, zad. 2 i 4C; Lista III, zad. 1.2.
 
 🎤 Sprzedaż według roku i kanału. Najlepszy był **2013 rok, ok. 43,6 mln** (2011 i 2014 nie są w danych pełnymi latami). Kanał offline, czyli sklepy, to mało, ale duże zamówienia, średnio ok. **20 tys.** Online to wiele małych, od 2013 średnio ok. **750**, bo przez internet zaczęto sprzedawać tanie akcesoria i odzież.
 
 ### Q3. Top 10 klientów (~20 s) – slajd
-**Nawiązanie:** Lista III, zad. 1.3–1.4 (najlepsi klienci, z nazwą).
+**Nawiązanie (nie na slajd):** Lista III, zad. 1.3–1.4 (najlepsi klienci, z nazwą).
 
 🎤 Cała dziesiątka najlepszych klientów to **sklepy**, zwykle po 12 zamówień. Sklepy dają ok. **73% przychodu**. Na liście III do nazwy klienta potrzebne były złączenia z `Person` i `Store`, a tu nazwa jest gotowa w wymiarze `Customer`.
 
 ### Q4. Regiony + udział w grupie (~20 s) – slajd
-**Nawiązanie:** Lista II, zad. 4B.
+**Nawiązanie (nie na slajd):** Lista II, zad. 4B.
 
 🎤 **Ameryka Północna to ok. 72%** sprzedaży, największe terytorium to **Southwest, ok. 24 mln**. Udział w grupie liczy funkcja okna `OVER (PARTITION BY territory_group)`. Na liście II wychodziło ok. 123 mln, bo sumowaliśmy `TotalDue` z podatkiem i transportem. Tu jest ok. 110 mln z `line_total`: **inna miara, a nie błąd**.
 
 ### Q5. Ranking Top 3 produktów w kategorii (~20 s) – slajd
-**Nawiązanie:** Lista V, zad. 1.1 (ranking w ramach kategorii).
+**Nawiązanie (nie na slajd):** Lista V, zad. 1.1 (ranking w ramach kategorii).
 
 🎤 Ranking robi `dense_rank() OVER (PARTITION BY kategoria ORDER BY przychód DESC)`. Na liście V ranking był według ceny, tu jest według faktycznej sprzedaży. W rowerach prowadzi **Mountain-200 Black (ok. 4,4 mln)**, w komponentach ramy **HL Mountain Frame**.
 
 ### Q6. Ranking handlowców (~20 s) – slajd
-**Nawiązanie:** Lista V (funkcje okna `rank() OVER`).
+**Nawiązanie (nie na slajd):** Lista V (funkcje okna `rank() OVER`).
 
 🎤 Ranking handlowców według przychodu, dzięki technicznemu kluczowi 0 łatwo pomijamy zamówienia online. Prowadzi **Linda Mitchell, ok. 10,4 mln** z ponad 400 zamówień.
 
 Uwaga: mówimy tylko o rankingu. Zapytanie nie liczy „realizacji planu” (opis w pliku jest już poprawiony).
 
 ### Q2. Kategorie × przedziały cenowe – **NA ŻYWO** w ClickHouse Cloud (~60 s)
-**Nawiązanie:** Lista II, zad. 4A (sprzedaż według kategorii, 3 JOIN-y); Lista III, zad. 3 (`CASE` z przedziałami cenowymi + `PIVOT`).
+**Nawiązanie (nie na slajd):** Lista II, zad. 4A (sprzedaż według kategorii, 3 JOIN-y); Lista III, zad. 3 (`CASE` z przedziałami cenowymi + `PIVOT`).
 
 🖥️ Ekran: ClickHouse Cloud → SQL Console, zapytanie Q2 już wklejone. Uruchamiamy i pokazujemy kursorem: (1) jeden `JOIN`, (2) `sum(...) OVER ()`, (3) wynik, (4) **statystyki pod wynikiem**: czas, liczbę przeczytanych wierszy i bajtów. Statystyki przydadzą się Michałowi do porównania.
 

@@ -121,7 +121,9 @@ Dane wyciągnęliśmy z SQL Server skryptem w Pythonie. Skrypt czyści teksty, n
 
 ### Slajd 10 – Zapytania analityczne: Q1, sprzedaż w czasie · ~30 s
 
-**Na slajdzie:** wynik Q1 (rok × kanał online/offline). W rogu: „nawiązanie: Lista II, zad. 2 i 4C; Lista III, zad. 1.2”.
+**Na slajdzie:** wynik Q1 (rok × kanał online/offline).
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista II, zad. 2 i 4C; Lista III, zad. 1.2.
 
 Przygotowaliśmy sześć zapytań analitycznych. Pięć pokażę na slajdach, a jedno uruchomię na żywo. Prawie każde wraca do zadania z poprzednich list.
 
@@ -131,7 +133,9 @@ Pierwsze to sprzedaż według roku i kanału. Najlepszy był **2013 rok, ok. 43,
 
 ### Slajd 11 – Q3, najlepsi klienci · ~20 s
 
-**Na slajdzie:** wynik Q3 (top 10 klientów). W rogu: „nawiązanie: Lista III, zad. 1.3–1.4”.
+**Na slajdzie:** wynik Q3 (top 10 klientów).
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista III, zad. 1.3–1.4.
 
 Cała dziesiątka najlepszych klientów to **sklepy**, zwykle po 12 zamówień. Sklepy dają ok. **73% przychodu**. Na liście III do nazwy klienta potrzebne były złączenia z `Person` i `Store`, a tu nazwa jest gotowa w wymiarze `Customer`.
 
@@ -139,7 +143,9 @@ Cała dziesiątka najlepszych klientów to **sklepy**, zwykle po 12 zamówień. 
 
 ### Slajd 12 – Q4, regiony · ~20 s
 
-**Na slajdzie:** wynik Q4 (terytoria z udziałem w grupie). W rogu: „nawiązanie: Lista II, zad. 4B”.
+**Na slajdzie:** wynik Q4 (terytoria z udziałem w grupie).
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista II, zad. 4B.
 
 **Ameryka Północna to ok. 72%** sprzedaży, największe terytorium to **Southwest, ok. 24 mln**. Udział w grupie liczy funkcja okna `OVER (PARTITION BY territory_group)`. Na liście II wychodziło ok. 123 mln, bo sumowaliśmy `TotalDue` z podatkiem i transportem. Tu jest ok. 110 mln z `line_total`: **inna miara, a nie błąd**.
 
@@ -147,7 +153,9 @@ Cała dziesiątka najlepszych klientów to **sklepy**, zwykle po 12 zamówień. 
 
 ### Slajd 13 – Q5, ranking produktów · ~20 s
 
-**Na slajdzie:** wynik Q5 (top 3 produkty w każdej kategorii). W rogu: „nawiązanie: Lista V, zad. 1.1”.
+**Na slajdzie:** wynik Q5 (top 3 produkty w każdej kategorii).
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista V, zad. 1.1.
 
 Ranking robi `dense_rank() OVER (PARTITION BY kategoria ORDER BY przychód DESC)`. Na liście V ranking był według ceny, tu jest według faktycznej sprzedaży. W rowerach prowadzi **Mountain-200 Black (ok. 4,4 mln)**, w komponentach ramy **HL Mountain Frame**.
 
@@ -155,7 +163,9 @@ Ranking robi `dense_rank() OVER (PARTITION BY kategoria ORDER BY przychód DESC)
 
 ### Slajd 14 – Q6, ranking handlowców · ~20 s
 
-**Na slajdzie:** wynik Q6 (ranking handlowców). W rogu: „nawiązanie: Lista V, funkcje okna”.
+**Na slajdzie:** wynik Q6 (ranking handlowców).
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista V, funkcje okna.
 
 Ranking handlowców według przychodu, dzięki technicznemu kluczowi 0 łatwo pomijamy zamówienia online. Prowadzi **Linda Mitchell, ok. 10,4 mln** z ponad 400 zamówień.
 
@@ -164,6 +174,8 @@ Ranking handlowców według przychodu, dzięki technicznemu kluczowi 0 łatwo po
 ### Slajd 15 – Q2 NA ŻYWO: kategorie i przedziały cenowe · ~60 s
 
 **Na ekranie:** ClickHouse Cloud → SQL Console z wklejonym Q2. Pokazać kursorem: jeden `JOIN`, `sum(...) OVER ()`, wynik, statystyki pod wynikiem.
+
+*Nie na slajd – gdyby padło pytanie, do czego nawiązuje:* Lista II, zad. 4A (sprzedaż według kategorii, 3 JOIN-y); Lista III, zad. 3 (`CASE` z przedziałami cenowymi).
 
 To zapytanie uruchomię na żywo. Pytanie: które kategorie i przedziały cenowe dają najwięcej sprzedaży i zysku. Jest tu tylko **jeden JOIN**, z wymiarem produktu, a przedział cenowy jest już gotowy w wymiarze. Udział procentowy liczy funkcja okna.
 
