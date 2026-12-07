@@ -18,11 +18,11 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 |---|---|---|
 | B1 | Dane w ClickHouse | ✅ Załadowane. |
 | B2 | Loader dzielił DDL po `;` także w komentarzach | ✅ Naprawione przez kolegę (commit „fix”, scalony do `main` w PR #1). Sprawdzone: z pliku DDL wychodzi 7 poprawnych instrukcji. |
-| B3 | **Sprawdzenie danych w ClickHouse** | 🔲 Do zrobienia: uruchomić zapytania kontrolne z sekcji 2.4 i porównać z liczbami z AdventureWorks. Liczby w scenariuszu policzyłem z CSV, więc też je potwierdzić. |
+| B3 | **Sprawdzenie danych w ClickHouse** | 🔲 **Miłosz.** Do zrobienia: uruchomić zapytania kontrolne z sekcji 2.4 i porównać z liczbami z AdventureWorks. Liczby w scenariuszu policzyłem z CSV, więc też je potwierdzić. |
 | B4 | Diagramy jako obrazki | ✅ Wysłane na grupie. |
 | B5 | Opis Q6 obiecywał „realizację planu” | ✅ Poprawione i wypchnięte na `main` (commit `95f4c79`). |
 | B6 | Power BI nietestowany | ✅ Wystarczy dokumentacja, mówimy „według dokumentacji”. |
-| B7 | Porównanie Q2 z SQL Server | 🔲 Zapytanie T-SQL i sposób pomiaru są w sekcji 4.1. Do zrobienia: pomiary i wpisanie liczb do tabeli. |
+| B7 | Porównanie Q2 z SQL Server | 🔲 **Miłosz** robi pomiary i przekazuje je Michałowi, **Michał** wpisuje liczby do tabeli. Zapytanie T-SQL i sposób pomiaru są w sekcji 4.1. |
 
 ---
 
@@ -30,19 +30,47 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 | Czas | Część | Osoba | Zadanie z listy |
 |---|---|---|---|
-| 0:00 – 0:20 | Otwarcie | Osoba 1 | – |
-| 0:20 – 3:20 | **Cz. 1. Czym jest ClickHouse** | Osoba 1 | Zadanie 1 |
-| 3:20 – 6:30 | **Cz. 2. Model wielowymiarowy + krótko o danych** | Osoba 2 | Zadanie 2 (+ skrót Zadania 3) |
-| 6:30 – 9:30 | **Cz. 3. Zapytania analityczne: 5 na slajdach + Q2 na żywo** | Osoba 3 | Zadanie 4 |
-| 9:30 – 12:30 | **Cz. 4. Porównanie z SQL Server, ocena i podsumowanie** | Osoba 4 | Zadanie 5 |
+| 0:00 – 0:20 | Otwarcie | Seweryn | – |
+| 0:20 – 3:20 | **Cz. 1. Czym jest ClickHouse** | Seweryn | Zadanie 1 |
+| 3:20 – 6:30 | **Cz. 2. Model wielowymiarowy + krótko o danych** | Piotr | Zadanie 2 (+ skrót Zadania 3) |
+| 6:30 – 9:30 | **Cz. 3. Zapytania analityczne: 5 na slajdach + Q2 na żywo** | Miłosz | Zadanie 4 |
+| 9:30 – 12:30 | **Cz. 4. Porównanie z SQL Server, ocena i podsumowanie** | Michał | Zadanie 5 |
 
 > Wskazówka: tempo mówienia to ok. 120–130 słów na minutę. Lista 6 nie podaje długości prezentacji, więc celujemy w ok. 12,5 minuty i zostawiamy zapas.
-> Porównanie z oryginalnym AdventureWorks lista umieszcza w Zadaniu 5, dlatego robi je Osoba 4, zaraz po Q2 na żywo.
+> Porównanie z oryginalnym AdventureWorks lista umieszcza w Zadaniu 5, dlatego robi je Michał, zaraz po Q2 na żywo.
 > Przed startem: ClickHouse Cloud **otwarty i zalogowany** z Q2 wklejonym w SQL Console, slajd z porównaniem gotowy (pomiary robimy na próbie, a nie na żywo).
 
 ---
 
-## Otwarcie (0:00 – 0:20) – Osoba 1
+## Kto co musi jeszcze zrobić
+
+### Seweryn – Otwarcie + Cz. 1 (ClickHouse)
+- ✅ Treść gotowa, nic nie czeka na innych.
+- Przygotować swoje slajdy według opisów 🖥️ i przećwiczyć czas (ok. 3 min).
+
+### Piotr – Cz. 2 (model)
+- ✅ Treść i diagramy gotowe.
+- Przygotować swoje slajdy według opisów 🖥️.
+- ⏳ Czeka na Miłosza (B3): zdanie w 2.4, że liczby w ClickHouse zgadzają się z AdventureWorks, mówimy dopiero po jego potwierdzeniu.
+
+### Miłosz – Cz. 3 (zapytania) + sprawdzenie danych + pomiary
+1. **B3 – sprawdzenie danych.** Uruchomić w ClickHouse zapytania kontrolne z sekcji 2.4. Oczekiwane wyniki: `121317` wierszy, `31465` zamówień, `274914` sztuk, suma `109846381.399888`, a każde zapytanie `LEFT ANTI JOIN` zwraca `0`. **Dać znać Piotrowi**, czy wszystko się zgadza.
+2. **Wyniki Q1–Q6.** Uruchomić wszystkie 6 zapytań w ClickHouse i porównać z liczbami w Cz. 3 (policzone z CSV). O każdej różnicy dać znać Piotrowi. Zrobić zrzuty wyników na 5 slajdów (Q1, Q3, Q4, Q5, Q6).
+3. **Q2 na żywo.** Przygotować SQL Console z wklejonym Q2 i przećwiczyć pokaz.
+4. **Pomiary do porównania (B7), według instrukcji w 4.1:**
+   - ClickHouse: Q2 uruchomić 3 razy i z `system.query_log` wziąć środkowe `query_duration_ms` oraz `read_bytes`;
+   - SQL Server: Q2 w T-SQL z sekcji 4.1 uruchomić 3 razy, wziąć środkowy `elapsed time` i zsumować `logical reads` (× 8 KB);
+   - sprawdzić, że T-SQL daje **ten sam wynik** co ClickHouse (zapytanie nie było jeszcze uruchamiane);
+   - **przekazać liczby Michałowi.**
+
+### Michał – Cz. 4 (porównanie, ocena, wnioski)
+- ✅ Ocena i wnioski gotowe.
+- ⏳ Czeka na pomiary od Miłosza: wpisać je do tabeli w 4.1 i w miejsca *(…)* w transkrypcie.
+- Przygotować swoje slajdy (porównanie zapytań obok siebie + tabela, kryteria, wnioski).
+
+---
+
+## Otwarcie (0:00 – 0:20) – Seweryn
 
 🖥️ Slajd tytułowy: „ClickHouse – analityczna baza danych na przykładzie AdventureWorks”, skład grupy.
 
@@ -50,7 +78,7 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ---
 
-## Cz. 1. Charakterystyka ClickHouse (0:20 – 3:20) – Osoba 1
+## Cz. 1. Charakterystyka ClickHouse (0:20 – 3:20) – Seweryn
 
 ### 1.1 Przeznaczenie i zastosowania (~30 s)
 
@@ -95,7 +123,7 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ---
 
-## Cz. 2. Projekt modelu wielowymiarowego (3:20 – 6:30) – Osoba 2
+## Cz. 2. Projekt modelu wielowymiarowego (3:20 – 6:30) – Piotr
 
 ### 2.1 Proces i ziarnistość (~45 s)
 
@@ -151,11 +179,11 @@ SELECT count() FROM adventureworks_olap.Sales s LEFT ANTI JOIN adventureworks_ol
 
 ---
 
-## Cz. 3. Zapytania analityczne (6:30 – 9:30) – Osoba 3
+## Cz. 3. Zapytania analityczne (6:30 – 9:30) – Miłosz
 
 🔲 **B3:** Liczby poniżej policzyłem z plików CSV. Przed prezentacją potwierdzić je wynikami tych samych zapytań w ClickHouse.
 
-**Plan części:** 5 zapytań na slajdach (po ~20 s: pytanie → fragment wyniku → jeden wniosek), potem **Q2 na żywo** w ClickHouse Cloud. Zaraz po Q2 Osoba 4 porównuje to samo zapytanie z SQL Server (Cz. 4.1), więc przejście jest płynne.
+**Plan części:** 5 zapytań na slajdach (po ~20 s: pytanie → fragment wyniku → jeden wniosek), potem **Q2 na żywo** w ClickHouse Cloud. Zaraz po Q2 Michał porównuje to samo zapytanie z SQL Server (Cz. 4.1), więc przejście jest płynne.
 
 🖥️ Slajdy: jeden slajd na zapytanie, w rogu napis „nawiązanie: Lista …”. Wyniki jako zrzut tabeli **z ClickHouse**, a nie z CSV.
 
@@ -191,7 +219,7 @@ Uwaga: mówimy tylko o rankingu. Zapytanie nie liczy „realizacji planu” (opi
 ### Q2. Kategorie × przedziały cenowe – **NA ŻYWO** w ClickHouse Cloud (~60 s)
 **Nawiązanie:** Lista II, zad. 4A (sprzedaż według kategorii, 3 JOIN-y); Lista III, zad. 3 (`CASE` z przedziałami cenowymi + `PIVOT`).
 
-🖥️ Ekran: ClickHouse Cloud → SQL Console, zapytanie Q2 już wklejone. Uruchamiamy i pokazujemy kursorem: (1) jeden `JOIN`, (2) `sum(...) OVER ()`, (3) wynik, (4) **statystyki pod wynikiem**: czas, liczbę przeczytanych wierszy i bajtów. Statystyki przydadzą się Osobie 4 do porównania.
+🖥️ Ekran: ClickHouse Cloud → SQL Console, zapytanie Q2 już wklejone. Uruchamiamy i pokazujemy kursorem: (1) jeden `JOIN`, (2) `sum(...) OVER ()`, (3) wynik, (4) **statystyki pod wynikiem**: czas, liczbę przeczytanych wierszy i bajtów. Statystyki przydadzą się Michałowi do porównania.
 
 🎤 To zapytanie uruchomię na żywo. Pytanie: które kategorie i przedziały cenowe dają najwięcej sprzedaży i zysku. Jest tu tylko **jeden JOIN**, z wymiarem produktu, a przedział cenowy jest już gotowy w wymiarze. Udział procentowy liczy funkcja okna. *(uruchom)* Wynik: **rowery to 86% sprzedaży**, a same drogie rowery to **81%**. Ich szacowana marża to tylko ok. **9%**, podczas gdy akcesoria z przedziału „Regular” mają ok. **50%**. Zysk jest szacowany, bo liczymy go z bieżącego kosztu produktu. Pod wynikiem widać, że zapytanie wykonało się w *(…)* ms i przeczytało *(…)* wierszy i *(…)* MB danych. Teraz zobaczmy, jak to samo wygląda w oryginalnym AdventureWorks.
 
@@ -199,7 +227,7 @@ Uwaga: mówimy tylko o rankingu. Zapytanie nie liczy „realizacji planu” (opi
 
 ---
 
-## Cz. 4. Porównanie, ocena i podsumowanie (9:30 – 12:30) – Osoba 4
+## Cz. 4. Porównanie, ocena i podsumowanie (9:30 – 12:30) – Michał
 
 ### 4.1 To samo zapytanie w ClickHouse i w SQL Server (~90 s)
 
