@@ -54,9 +54,9 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ### 1.1 Przeznaczenie i zastosowania (~30 s)
 
-🖥️ Slajd: logo, „kolumnowa baza OLAP, open source”, przykładowe zastosowania.
+🖥️ Slajd: logo, „kolumnowy system bazodanowy (DBMS) do OLAP, open source”, przykładowe zastosowania.
 
-🎤 ClickHouse to kolumnowa baza danych do analityki, czyli do szybkich zapytań agregujących na dużych zbiorach. Powstał w Yandexie do analityki ruchu na stronach i jest open source. Typowe zastosowania to dashboardy, analityka w czasie rzeczywistym, logi i dane z kliknięć, czyli sytuacje, w których mamy miliony lub miliardy wierszy i chcemy je szybko sumować i grupować.
+🎤 ClickHouse to kolumnowy system zarządzania bazą danych (DBMS) do analityki, czyli do szybkich zapytań agregujących na dużych zbiorach. Powstał w Yandexie do analityki ruchu na stronach i jest open source. Typowe zastosowania to dashboardy, analityka w czasie rzeczywistym, logi i dane z kliknięć, czyli sytuacje, w których mamy miliony lub miliardy wierszy i chcemy je szybko sumować i grupować.
 
 ### 1.2 Architektura i rodzaj przetwarzania (~70 s)
 
@@ -68,17 +68,17 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 🎤 To czyste **OLAP**: mało zapytań, ale każde czyta i agreguje dużo danych. Nie nadaje się do OLTP. `UPDATE` i `DELETE` to ciężkie operacje wykonywane w tle. Dlatego AdventureWorks w SQL Server zostaje bazą transakcyjną, a do ClickHouse ładujemy kopię danych przygotowaną pod analizę.
 
-### 1.3 Wersje i koszty (~40 s)
+### 1.3 Wersje i koszty (~55 s)
 
 🖥️ Slajd: trzy punkty – open source / nasz trial / przykład Basic.
 
-🎤 Sam ClickHouse jest **darmowy i open source**, więc można go postawić u siebie, np. w Dockerze. My użyliśmy **ClickHouse Cloud na 30-dniowym trialu**. Dostaje się 300 dolarów kredytu, za które można postawić usługę, załadować dane i uruchamiać zapytania. Przy naszych 9 MB danych to aż nadto: według stawki planu Basic 300 dolarów to ok. **1 300 godzin pracy serwera**, a miesiąc ma ok. 730 godzin. Stałego darmowego planu w chmurze nie ma.
+🎤 Sam ClickHouse jest **darmowy i open source**. Jeśli postawimy go lokalnie, np. w Dockerze, **nie płacimy nic**, jedynie za własny sprzęt. My użyliśmy **ClickHouse Cloud na 30-dniowym trialu**. Dostaje się 300 dolarów kredytu, za które można postawić usługę, załadować dane i uruchamiać zapytania. Przy naszych 9 MB danych to aż nadto: według stawki planu Basic 300 dolarów to ok. **1 300 godzin pracy serwera**, a miesiąc ma ok. 730 godzin. Stałego darmowego planu w chmurze nie ma.
 
 🎤 Gdybyśmy chcieli zostać po trialu, wystarczy najtańszy plan **Basic**: jeden serwer z 8 GB RAM, do 1 TB danych. Płaci się za godziny pracy (ok. **0,22 USD/h**) i za miejsce (ok. **25 USD za 1 TB miesięcznie**). Przykład: **dashboard sprzedaży używany w godzinach pracy**, 8 godzin dziennie przez 22 dni, to ok. 176 godzin, czyli **ok. 40 USD miesięcznie**. Gdy nikt nie pyta, usługa sama się usypia i nie płacimy. Gdyby działała całą dobę, wyszłoby ok. **160 USD miesięcznie**. Miejsce na nasze dane kosztuje praktycznie zero.
 
-*(stawki orientacyjne z cennika, zależą od regionu i dostawcy chmury; rachunek: 176 h × 0,2181 USD ≈ 38 USD; 730 h × 0,2181 USD ≈ 159 USD)*
+🎤 Koszt zależy więc głównie od tego, **jak długo usługa pracuje**, a nie od liczby zapytań. Częste zapytania nie dają jej się uśpić, więc pośrednio podnoszą rachunek. W planie Basic serwer ma stały rozmiar. W wyższym planie Scale przy dużym obciążeniu chmura sama dokłada mocy, więc wtedy intensywność zapytań wpływa na koszt bezpośrednio.
 
-🔲 **DO UZUPEŁNIENIA (osoba od środowiska):** ile kredytu faktycznie zużyliśmy.
+*(stawki orientacyjne z cennika, zależą od regionu i dostawcy chmury; rachunek: 176 h × 0,2181 USD ≈ 38 USD; 730 h × 0,2181 USD ≈ 159 USD)*
 
 ### 1.4 Zalety i wady (~20 s)
 
@@ -99,11 +99,11 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ### 2.1 Proces i ziarnistość (~45 s)
 
-🖥️ Slajd: 4 kroki Kimballa jako strzałki: proces → ziarnistość → wymiary → fakty.
+🖥️ Slajd: proces biznesowy i ziarnistość (1 wiersz = 1 pozycja zamówienia).
 
-🎤 Model projektowaliśmy w czterech krokach Kimballa. **Proces biznesowy** to sprzedaż, czyli tabele `SalesOrderHeader` i `SalesOrderDetail`. **Ziarnistość**: jeden wiersz tabeli faktów to **jedna pozycja zamówienia**. Dzięki temu do każdego wiersza można przypisać produkt, a z pozycji zawsze łatwo zsumować dane do poziomu całego zamówienia.
+🎤 **Proces biznesowy** to sprzedaż, czyli tabele `SalesOrderHeader` i `SalesOrderDetail`. **Ziarnistość**: jeden wiersz tabeli faktów to **jedna pozycja zamówienia**. Dzięki temu do każdego wiersza można przypisać produkt, a z pozycji zawsze łatwo zsumować dane do poziomu całego zamówienia.
 
-🎤 Na tej ziarnistości **celowo nie sumujemy `TotalDue`**. To kwota całego zamówienia, więc przy kilku pozycjach zsumowalibyśmy ją kilka razy. To ten sam błąd, który wykrywaliśmy w „Detektywie SQL” na **Liście II**. Główną miarą jest `line_total`, czyli wartość pozycji.
+🎤 Na tej ziarnistości **celowo nie sumujemy `TotalDue`**. To kwota całego zamówienia, więc przy kilku pozycjach zsumowalibyśmy ją kilka razy. Główną miarą jest `line_total`, czyli wartość pozycji.
 
 ### 2.2 Schemat gwiazdy (~75 s)
 
@@ -287,7 +287,7 @@ LIMIT 3;
 🖥️ Slajd: 5 kryteriów, przy każdym jedno zdanie.
 
 🎤
-- **Konfiguracja i obsługa:** usługa w chmurze w kilka minut, SQL w przeglądarce, nic nie trzeba instalować. 🔲 **DO UZUPEŁNIENIA:** co było problemem przy imporcie.
+- **Konfiguracja i obsługa:** usługa w chmurze w kilka minut, SQL w przeglądarce, nic nie trzeba instalować. Mając przygotowane pliki CSV w układzie gwiazdy, import przebiegł bez problemów.
 - **Praca z danymi:** standardowy SQL, działają funkcje okna, zapytania wykonują się praktycznie natychmiast.
 - **Ograniczenia:** brak kluczy obcych, więc spójność sprawdzamy sami. Kosztowne modyfikacje pojedynczych wierszy. Inny dialekt niż T-SQL.
 - **Integracja z BI:** jest oficjalny konektor ClickHouse w Power BI, a model gwiazdy to dokładnie to, czego Power BI oczekuje. Mówimy „według dokumentacji”, bo sami tego nie testowaliśmy.
