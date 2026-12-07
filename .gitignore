@@ -3,4 +3,4 @@
 !.env.example
 /ingestion/data/*
 __pycache__/
-*.py[cod]
+*.py[cod]/do_wyslania/data/*

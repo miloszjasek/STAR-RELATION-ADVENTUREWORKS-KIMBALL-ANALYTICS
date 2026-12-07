@@ -44,18 +44,20 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ## Kto co musi jeszcze zrobić
 
-### Seweryn – Otwarcie + Cz. 1 (ClickHouse)
-- ✅ Treść gotowa, nic nie czeka na innych.
-- Przygotować swoje slajdy według opisów 🖥️ i przećwiczyć czas (ok. 3 min).
+### Seweryn – Otwarcie + Cz. 1 (ClickHouse) + **cała prezentacja**
+- ✅ Treść jego części gotowa. Przećwiczyć czas (ok. 3 min).
+- **Zrobić slajdy dla wszystkich części** według opisów 🖥️ w scenariuszu. Materiały od innych:
+  - diagramy gwiazdy i płatka śniegu: obrazki z grupy (Cz. 2);
+  - zrzuty wyników Q1, Q3, Q4, Q5, Q6: od Miłosza (Cz. 3);
+  - liczby do tabeli porównania: od Michała, gdy dostanie pomiary od Miłosza (Cz. 4.1).
 
 ### Piotr – Cz. 2 (model)
 - ✅ Treść i diagramy gotowe.
-- Przygotować swoje slajdy według opisów 🖥️.
 - ⏳ Czeka na Miłosza (B3): zdanie w 2.4, że liczby w ClickHouse zgadzają się z AdventureWorks, mówimy dopiero po jego potwierdzeniu.
 
 ### Miłosz – Cz. 3 (zapytania) + sprawdzenie danych + pomiary
 1. **B3 – sprawdzenie danych.** Uruchomić w ClickHouse zapytania kontrolne z sekcji 2.4. Oczekiwane wyniki: `121317` wierszy, `31465` zamówień, `274914` sztuk, suma `109846381.399888`, a każde zapytanie `LEFT ANTI JOIN` zwraca `0`. **Dać znać Piotrowi**, czy wszystko się zgadza.
-2. **Wyniki Q1–Q6.** Uruchomić wszystkie 6 zapytań w ClickHouse i porównać z liczbami w Cz. 3 (policzone z CSV). O każdej różnicy dać znać Piotrowi. Zrobić zrzuty wyników na 5 slajdów (Q1, Q3, Q4, Q5, Q6).
+2. **Wyniki Q1–Q6.** Uruchomić wszystkie 6 zapytań w ClickHouse i porównać z liczbami w Cz. 3 (policzone z CSV). O każdej różnicy dać znać Piotrowi. Zrobić zrzuty wyników Q1, Q3, Q4, Q5, Q6 i **przekazać Sewerynowi** na slajdy.
 3. **Q2 na żywo.** Przygotować SQL Console z wklejonym Q2 i przećwiczyć pokaz.
 4. **Pomiary do porównania (B7), według instrukcji w 4.1:**
    - ClickHouse: Q2 uruchomić 3 razy i z `system.query_log` wziąć środkowe `query_duration_ms` oraz `read_bytes`;
@@ -65,8 +67,7 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 
 ### Michał – Cz. 4 (porównanie, ocena, wnioski)
 - ✅ Ocena i wnioski gotowe.
-- ⏳ Czeka na pomiary od Miłosza: wpisać je do tabeli w 4.1 i w miejsca *(…)* w transkrypcie.
-- Przygotować swoje slajdy (porównanie zapytań obok siebie + tabela, kryteria, wnioski).
+- ⏳ Czeka na pomiary od Miłosza: wpisać je do tabeli w 4.1 i w miejsca *(…)* w transkrypcie, potem **przekazać tabelę Sewerynowi** na slajd porównania.
 
 ---
 
