@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+/ingestion/data/*
+__pycache__/
+*.py[cod]

@@ -10,6 +10,8 @@ import subprocess
 from decimal import Decimal
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 NULL_SENTINEL = "__NULL__"
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "data"
@@ -341,6 +343,7 @@ def build_sales(
 
 def main() -> None:
     """Run full ETL export from AdventureWorks2014 to CSV and verify reference totals."""
+    load_dotenv(BASE_DIR.parent / ".env")
     password = os.environ.get("MSSQL_SA_PASSWORD") or getpass.getpass("Hasło SA dla kontenera mssql: ")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
