@@ -196,12 +196,12 @@ Wynik: **rowery to 86% sprzedaży**, a same drogie rowery to **81%**. Ich szacow
 | Liczba JOIN-ów | 3 | 1 |
 | Przedział cenowy | `CASE` (powtórzony w `GROUP BY`) | gotowa kolumna |
 | Długość zapytania | 25 linii | 11 linii |
-| Przeczytane dane | ____ MB | ____ MB |
-| Czas po stronie serwera | ____ ms | ____ ms |
+| Przeczytane dane | 10,66 MB | 1,86 MB |
+| Czas po stronie serwera | 217 ms | 26 ms |
 
 Po lewej to samo pytanie w oryginalnym AdventureWorks: **trzy JOIN-y**, żeby z pozycji zamówienia dojść do kategorii, i `CASE` z przedziałami cenowymi, który w T-SQL trzeba jeszcze powtórzyć w `GROUP BY`. Po prawej nasza wersja: **jeden JOIN**, a przedział cenowy jest gotowy. Zapytanie jest ponad dwa razy krótsze, a wynik w obu bazach jest identyczny.
 
-Druga różnica to ilość przeczytanych danych. SQL Server czyta strony z **całymi wierszami**, czyli ____ MB. ClickHouse czyta **tylko potrzebne kolumny**, czyli ____ MB. Czas porównujemy po stronie serwera, żeby nie liczyć sieci: ____ ms w SQL Server i ____ ms w ClickHouse. Uczciwie: przy 121 tysiącach wierszy obie bazy mieszczą się w milisekundach, a bazy działają na innym sprzęcie. Przewaga ClickHouse'a wychodzi przy milionach i miliardach wierszy.
+Druga różnica to ilość przeczytanych danych. SQL Server czyta strony z **całymi wierszami**, czyli 10,66 MB. ClickHouse czyta **tylko potrzebne kolumny**, czyli 1,86 MB. Czas porównujemy po stronie serwera, żeby nie liczyć sieci: 217 ms w SQL Server i 26 ms w ClickHouse. Uczciwie: przy 121 tysiącach wierszy obie bazy mieszczą się w milisekundach, a bazy działają na innym sprzęcie. Przewaga ClickHouse'a wychodzi przy milionach i miliardach wierszy.
 
 ---
 
