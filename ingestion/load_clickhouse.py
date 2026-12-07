@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -66,6 +67,7 @@ def validate_csv_files() -> None:
 
 def create_schema(client: clickhouse_connect.driver.Client) -> None:
     schema = SCHEMA_FILE.read_text(encoding="utf-8")
+    schema = re.sub(r"(?m)^\s*--[^\n]*(?:\n|$)", "", schema)
     for statement in schema.split(";"):
         if statement.strip():
             client.command(statement)
