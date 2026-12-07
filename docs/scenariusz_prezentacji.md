@@ -56,10 +56,10 @@ Wymóg z listy: pokazujemy **działające rozwiązanie na żywo** (same zrzuty e
 - ⏳ Czeka na Miłosza (B3): zdanie w 2.4, że liczby w ClickHouse zgadzają się z AdventureWorks, mówimy dopiero po jego potwierdzeniu.
 
 ### Miłosz – Cz. 3 (zapytania) + sprawdzenie danych + pomiary
-1. **B3 – sprawdzenie danych.** Uruchomić w ClickHouse zapytania kontrolne z sekcji 2.4. Oczekiwane wyniki: `121317` wierszy, `31465` zamówień, `274914` sztuk, suma `109846381.399888`, a każde zapytanie `LEFT ANTI JOIN` zwraca `0`. **Dać znać Piotrowi**, czy wszystko się zgadza.
-2. **Wyniki Q1–Q6.** Uruchomić wszystkie 6 zapytań w ClickHouse i porównać z liczbami w Cz. 3 (policzone z CSV). O każdej różnicy dać znać Piotrowi. Zrobić zrzuty wyników Q1, Q3, Q4, Q5, Q6 i **przekazać Sewerynowi** na slajdy.
-3. **Q2 na żywo.** Przygotować SQL Console z wklejonym Q2 i przećwiczyć pokaz.
-4. **Pomiary do porównania (B7), według instrukcji w 4.1:**
+1. ✅ **B3 – sprawdzenie danych.** Uruchomić w ClickHouse zapytania kontrolne z sekcji 2.4. Oczekiwane wyniki: `121317` wierszy, `31465` zamówień, `274914` sztuk, suma `109846381.399888`, a każde zapytanie `LEFT ANTI JOIN` zwraca `0`. **Dać znać Piotrowi**, czy wszystko się zgadza.
+2. ✅ **Wyniki Q1–Q6.** Uruchomić wszystkie 6 zapytań w ClickHouse i porównać z liczbami w Cz. 3 (policzone z CSV). O każdej różnicy dać znać Piotrowi. Zrobić zrzuty wyników Q1, Q3, Q4, Q5, Q6 i **przekazać Sewerynowi** na slajdy.
+3. ✅**Q2 na żywo.** Przygotować SQL Console z wklejonym Q2 i przećwiczyć pokaz.
+4. ✅**Pomiary do porównania (B7), według instrukcji w 4.1:**
    - ClickHouse: Q2 uruchomić 3 razy i z `system.query_log` wziąć środkowe `query_duration_ms` oraz `read_bytes`;
    - SQL Server: Q2 w T-SQL z sekcji 4.1 uruchomić 3 razy, wziąć środkowy `elapsed time` i zsumować `logical reads` (× 8 KB);
    - sprawdzić, że T-SQL daje **ten sam wynik** co ClickHouse (zapytanie nie było jeszcze uruchamiane);

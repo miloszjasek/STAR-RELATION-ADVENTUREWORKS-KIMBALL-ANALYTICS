@@ -26,6 +26,7 @@ def query_mssql(sql: str, password: str, container: str = "mssql") -> list[list[
         "-i",
         container,
         "/opt/mssql-tools18/bin/sqlcmd",
+        "-b",
         "-S",
         "localhost",
         "-U",
