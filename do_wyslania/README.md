@@ -6,7 +6,7 @@ Oryginały leżą w `docs/`, `ingestion/` i w katalogu głównym repo. **Jeśli 
 | Co wymaga lista | Plik | Status |
 |---|---|---|
 | Diagram modelu wielowymiarowego (gwiazda) | `diagram_schemat_gwiazdy.png` | ✅ zgodny z DDL |
-| Diagram wariantu płatka śniegu (porównanie) | `diagram_wariant_platka_sniegu.png` | ✅ zgodny z DDL |
+| Diagram wariantu płatka śniegu (porównanie) | `diagram_schemat_platka_sniegu.png` | ✅ zgodny z DDL |
 | Skrypty tworzenia struktury bazy | `schema_clickhouse.sql` | ✅ |
 | Skrypty przygotowania danych (ETL do CSV) | `parse_data.py` | ✅ |
 | Skrypty ładowania danych | `load_clickhouse.py`, `requirements.txt`, `.env.example` | ✅ |

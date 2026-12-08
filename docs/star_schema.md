@@ -222,15 +222,16 @@ Silnik: `MergeTree() ORDER BY salesperson_key`
 
 ## 4. Wariant płatka śniegu (Snowflake: `Product → ProductModel`) i uzasadnienie wyboru
 
-W wariancie płatka śniegu zostawiamy `Product` z `subcategory_name` i `category_name` oraz wszystkie główne wymiary z gwiazdy, a normalizujemy informację o modelu produktu do podtabeli **`ProductModel`**:
+W wariancie płatka śniegu wyjmujemy z tabeli `Product` wspólne atrybuty klasyfikacyjne serii/modelu produktu (które w naszych danych z `Product.csv` są w 100% determinowane przez model — zero wyjątków na wszystkich 504 produktach) i przenosimy je do podtabeli **`ProductModel`**:
 
-- **`Product`**: zamiast kolumny `model_name` zawiera klucz `product_model_key` (`UInt32`) wskazujący na `ProductModel` (`0` = `'No model'` dla 209 produktów bez modelu w katalogu).
-- **`ProductModel`** (128 modeli w `Production.ProductModel`, 119 używanych w produktach):
-  - `product_model_key` (`UInt32` PK — `0` = `'No model'`, `1..N` = modele),
-  - `product_model_id` (`Nullable(Int32)` — `Production.ProductModel.ProductModelID`),
-  - `model_name` (`String` — `Production.ProductModel.Name`),
-  - `has_catalog_description` (`UInt8` — czy `CatalogDescription IS NOT NULL`),
-  - `has_instructions` (`UInt8` — czy `Instructions IS NOT NULL`).
+- **`Product`** *(konkretny wariant / SKU)*: zostają `product_key`, `product_id`, `product_model_key` (FK → `ProductModel`), `product_name`, `product_number`, `color`, `class`, `standard_cost`, `list_price`, `price_category`.
+- **`ProductModel`** *(120 wierszy: 119 używanych modeli + techniczny rekord `0` = `'NoModel'` dla 209 komponentów bez modelu)*:
+  - `product_model_key` (`UInt32` PK),
+  - `product_model_id` (`Nullable(Int32)` — `Production.ProductModel.ProductModelID`, `NULL` dla `'NoModel'`),
+  - `model_name` (`String`),
+  - `product_line` (`LowCardinality(String)`),
+  - `subcategory_name` (`LowCardinality(String)`),
+  - `category_name` (`LowCardinality(String)`).
 
 ### Diagram ER – Wariant płatka śniegu
 
@@ -268,21 +269,19 @@ erDiagram
         String product_name
         String product_number
         String color
-        String product_line
         String class
         Decimal18_4 standard_cost
         Decimal18_4 list_price
         String price_category
-        String subcategory_name
-        String category_name
     }
 
     ProductModel {
         UInt32 product_model_key PK
         Int32 product_model_id
         String model_name
-        UInt8 has_catalog_description
-        UInt8 has_instructions
+        String product_line
+        String subcategory_name
+        String category_name
     }
 
     Customer {
@@ -319,9 +318,9 @@ erDiagram
 ```
 
 ### Uzasadnienie: dlaczego schemat gwiazdy jest lepszy dla ClickHouse?
-1. **Mniej złączeń i szybsze zapytania**: W schemacie gwiazdy analiza sprzedaży wg modeli produktów wymaga tylko 1 złączenia (`Sales → Product`), a w płatku śniegu wymusza już 2 złączenia (`Sales → Product → ProductModel`). ClickHouse jest zoptymalizowany pod szybkie skany kolumnowe z minimalną liczbą `JOIN`-ów.
+1. **Mniej złączeń i szybsze zapytania**: W schemacie gwiazdy analiza sprzedaży wg kategorii, podkategorii, linii czy modelu wymaga tylko 1 złączenia (`Sales → Product`), a w płatku śniegu wymusza już 2 złączenia (`Sales → Product → ProductModel`). ClickHouse jest zoptymalizowany pod szybkie skany kolumnowe z minimalną liczbą `JOIN`-ów.
 2. **Brak cykli i prostota dla BI**: Wszystkie 5 wymiarów łączy się bezpośrednio z `Sales` w układzie czystej gwiazdy, bez rozgałęzień w głąb, co upraszcza zarówno SQL, jak i konfigurację w narzędziach BI (np. Power BI).
-3. **Minimalny koszt redundancji**: Przy zaledwie 128 modelach i obsłudze typu `LowCardinality(String)` (kodowanie słownikowe w ClickHouse) trzymanie `model_name` bezpośrednio w `Product` zużywa pomijalną ilość pamięci i nie wymaga osobnej tabeli słownikowej.
+3. **Minimalny koszt redundancji**: Przy zaledwie 504 wierszach w `Product` i obsłudze `LowCardinality(String)` (kodowanie słownikowe w ClickHouse) trzymanie `model_name`, `product_line`, `subcategory_name` i `category_name` bezpośrednio w `Product` nie powoduje istotnego narzutu pamięci, a oszczędza zbędne złączenie.
 
 ---
 
@@ -445,21 +444,19 @@ Table Product [headercolor: #2980b9] {
   product_name String [not null]
   product_number String [not null]
   color String [not null]
-  product_line String [not null]
   "class" String [not null]
   standard_cost decimal(18,4) [not null]
   list_price decimal(18,4) [not null]
   price_category String [not null]
-  subcategory_name String [not null]
-  category_name String [not null]
 }
 
 Table ProductModel [headercolor: #16a085] {
   product_model_key UInt32 [pk]
   product_model_id Int32
   model_name String [not null]
-  has_catalog_description UInt8 [not null]
-  has_instructions UInt8 [not null]
+  product_line String [not null]
+  subcategory_name String [not null]
+  category_name String [not null]
 }
 
 Table Customer [headercolor: #2980b9] {
