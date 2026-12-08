@@ -1,17 +1,8 @@
--- ============================================================================
--- ClickHouse DDL: AdventureWorks2014 Star Schema (OLAP)
--- Compatible with ClickHouse Cloud (auto-mapped to SharedMergeTree) & MergeTree
---
--- Note: ClickHouse does not enforce FOREIGN KEY constraints.
--- Logical relationships between Sales and dimension tables are documented
--- in column comments below and verified via queries after CSV ingestion.
--- ============================================================================
-
 CREATE DATABASE IF NOT EXISTS adventureworks_olap;
 
--- ----------------------------------------------------------------------------
--- 1. Calendar (Date Dimension: 2011-01-01 .. 2014-12-31)
--- ----------------------------------------------------------------------------
+
+-- 1. Calendar 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Calendar
 (
     date_key     UInt32 COMMENT 'Surrogate key (YYYYMMDD)',
@@ -30,9 +21,8 @@ ENGINE = MergeTree()
 ORDER BY date_key
 COMMENT 'Date dimension generated for AdventureWorks2014 order date range';
 
--- ----------------------------------------------------------------------------
--- 2. Product (Denormalized Product Dimension: Product + Subcategory + Category + Model)
--- ----------------------------------------------------------------------------
+-- 2. Product 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Product
 (
     product_key      UInt32 COMMENT 'Surrogate key (1..N)',
@@ -53,9 +43,8 @@ ENGINE = MergeTree()
 ORDER BY product_key
 COMMENT 'Denormalized product dimension';
 
--- ----------------------------------------------------------------------------
--- 3. Customer (Denormalized Customer Dimension: Individual B2C & Store B2B)
--- ----------------------------------------------------------------------------
+-- 3. Customer 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Customer
 (
     customer_key  UInt32 COMMENT 'Surrogate key (1..N)',
@@ -70,9 +59,8 @@ ENGINE = MergeTree()
 ORDER BY customer_key
 COMMENT 'Denormalized customer dimension (Individual + Store)';
 
--- ----------------------------------------------------------------------------
--- 4. Territory (Sales Territory Dimension)
--- ----------------------------------------------------------------------------
+-- 4. Territory 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Territory
 (
     territory_key       UInt32 COMMENT 'Surrogate key (1..N)',
@@ -85,9 +73,9 @@ ENGINE = MergeTree()
 ORDER BY territory_key
 COMMENT 'Sales territory / region dimension';
 
--- ----------------------------------------------------------------------------
--- 5. Salesperson (Sales Representative Dimension; key 0 = Online / No Salesperson)
--- ----------------------------------------------------------------------------
+
+-- 5. Salesperson 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Salesperson
 (
     salesperson_key    UInt32 COMMENT 'Surrogate key (0=Online/No Salesperson, 1..N=Sales reps)',
@@ -104,9 +92,8 @@ ENGINE = MergeTree()
 ORDER BY salesperson_key
 COMMENT 'Salesperson dimension with synthetic key 0 for online orders';
 
--- ----------------------------------------------------------------------------
--- 6. Sales (Fact Table; Grain: 1 row = 1 order line item)
--- ----------------------------------------------------------------------------
+-- 6. Sales 
+
 CREATE TABLE IF NOT EXISTS adventureworks_olap.Sales
 (
     date_key              UInt32 COMMENT 'Logical FK -> Calendar.date_key',
