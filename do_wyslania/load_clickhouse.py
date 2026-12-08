@@ -1,8 +1,3 @@
-"""Load generated AdventureWorks CSV files into ClickHouse Cloud.
-
-Configure CLICKHOUSE_HOST, CLICKHOUSE_USER, and CLICKHOUSE_PASSWORD before running.
-CLICKHOUSE_PORT defaults to 8443. Use --replace to clear existing target tables.
-"""
 
 from __future__ import annotations
 
