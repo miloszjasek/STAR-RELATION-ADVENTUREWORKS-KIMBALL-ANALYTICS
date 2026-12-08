@@ -1,5 +1,3 @@
-"""Export, clean, and transform AdventureWorks2014 data into ClickHouse star schema CSV files."""
-
 from __future__ import annotations
 
 import csv
@@ -18,7 +16,6 @@ OUTPUT_DIR = BASE_DIR / "data"
 
 
 def query_mssql(sql: str, password: str, container: str = "mssql") -> list[list[str | None]]:
-    """Execute a T-SQL query inside the mssql Docker container via sqlcmd and return parsed rows."""
     full_sql = f"SET NOCOUNT ON;\n{sql}\n"
     cmd = [
         "docker",
@@ -56,7 +53,6 @@ def query_mssql(sql: str, password: str, container: str = "mssql") -> list[list[
 
 
 def clean_text(val: str | None, default: str) -> str:
-    """Strip surrounding whitespace and replace NULL or empty strings with a meaningful default."""
     if val is None:
         return default
     cleaned = val.strip()
@@ -64,7 +60,6 @@ def clean_text(val: str | None, default: str) -> str:
 
 
 def write_csv(path: Path, headers: list[str], rows: list[list[object]]) -> None:
-    """Write rows to a UTF-8 CSV file, encoding None as \\N for ClickHouse Nullable columns."""
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(headers)
@@ -73,7 +68,6 @@ def write_csv(path: Path, headers: list[str], rows: list[list[object]]) -> None:
 
 
 def build_calendar(start: dt.date, end: dt.date) -> list[list[object]]:
-    """Generate a contiguous Calendar dimension table for the specified inclusive date range."""
     rows: list[list[object]] = []
     current = start
     while current <= end:
@@ -98,7 +92,6 @@ def build_calendar(start: dt.date, end: dt.date) -> list[list[object]]:
 
 
 def build_product(password: str) -> tuple[list[list[object]], dict[int, int]]:
-    """Build the denormalized Product dimension and return (rows, ProductID -> product_key map)."""
     sql = """
     SELECT
         p.ProductID,
@@ -166,7 +159,6 @@ def build_product(password: str) -> tuple[list[list[object]], dict[int, int]]:
 
 
 def build_customer(password: str) -> tuple[list[list[object]], dict[int, int]]:
-    """Build the denormalized Customer dimension and return (rows, CustomerID -> customer_key map)."""
     sql = """
     SELECT
         c.CustomerID,
@@ -214,7 +206,6 @@ def build_customer(password: str) -> tuple[list[list[object]], dict[int, int]]:
 
 
 def build_territory(password: str) -> tuple[list[list[object]], dict[int, int]]:
-    """Build the Territory dimension and return (rows, TerritoryID -> territory_key map)."""
     sql = """
     SELECT
         TerritoryID,
@@ -237,7 +228,6 @@ def build_territory(password: str) -> tuple[list[list[object]], dict[int, int]]:
 
 
 def build_salesperson(password: str) -> tuple[list[list[object]], dict[int, int]]:
-    """Build the Salesperson dimension (including synthetic key 0 for online orders) and ID map."""
     sql = """
     SELECT
         sp.BusinessEntityID,
@@ -277,7 +267,7 @@ def build_salesperson(password: str) -> tuple[list[list[object]], dict[int, int]
                 first_name,
                 last_name,
                 assigned_territory,
-                r[4],  # Keep sales_quota NULL as None so averages are not skewed by 0
+                r[4],  
                 r[5],
                 r[6],
             ]
@@ -292,7 +282,6 @@ def build_sales(
     territory_map: dict[int, int],
     salesperson_map: dict[int, int],
 ) -> list[list[object]]:
-    """Build the Sales fact table by mapping source business keys to dimension surrogate keys."""
     sql = """
     SELECT
         CONVERT(char(8), soh.OrderDate, 112) AS date_key,
@@ -316,10 +305,10 @@ def build_sales(
 
     rows: list[list[object]] = []
     for r in raw_rows:
-        date_key = int(r[0])  # type: ignore[arg-type]
-        product_key = product_map[int(r[1])]  # type: ignore[arg-type]
-        customer_key = customer_map[int(r[2])]  # type: ignore[arg-type]
-        territory_key = territory_map[int(r[3])]  # type: ignore[arg-type]
+        date_key = int(r[0])  
+        product_key = product_map[int(r[1])]  
+        customer_key = customer_map[int(r[2])]  
+        territory_key = territory_map[int(r[3])]  
         salesperson_key = 0 if r[4] is None else salesperson_map[int(r[4])]
 
         rows.append(
@@ -329,10 +318,10 @@ def build_sales(
                 customer_key,
                 territory_key,
                 salesperson_key,
-                int(r[5]),  # type: ignore[arg-type]
-                int(r[6]),  # type: ignore[arg-type]
-                int(r[7]),  # type: ignore[arg-type]
-                int(r[8]),  # type: ignore[arg-type]
+                int(r[5]),  
+                int(r[6]),  
+                int(r[7]), 
+                int(r[8]),  
                 r[9],
                 r[10],
                 r[11],
@@ -342,7 +331,6 @@ def build_sales(
 
 
 def main() -> None:
-    """Run full ETL export from AdventureWorks2014 to CSV and verify reference totals."""
     load_dotenv(BASE_DIR.parent / ".env")
     password = os.environ.get("MSSQL_SA_PASSWORD") or getpass.getpass("Hasło SA dla kontenera mssql: ")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
