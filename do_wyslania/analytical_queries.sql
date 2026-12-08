@@ -93,8 +93,6 @@ ORDER BY kategoria ASC, pozycja_w_rankingu ASC;
 
 
 -- Zapytanie 6: Ranking przedstawicieli handlowych według wygenerowanego przychodu (kanał offline / B2B)
--- Uwaga: sales_quota to bieżący plan KWARTALNY handlowca (atrybut informacyjny),
--- a przychód obejmuje cały okres 2011-2014, więc tych dwóch kolumn nie należy ze sobą porównywać.
 SELECT
     sp.full_name AS handlowiec,
     sp.assigned_territory AS przypisany_region,
